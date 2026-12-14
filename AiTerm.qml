@@ -14,6 +14,7 @@ import qs.Common
 import qs.Services
 import qs.Modules.Plugins
 import qs.DCommon.Widgets
+import "gap.js" as Gap
 
 PluginComponent {
     id: root
@@ -168,21 +169,10 @@ PluginComponent {
     // Grab areas for resizing: along the edges and at the corners.
     readonly property int resizeEdge: Theme.spacingS
     readonly property int resizeCorner: Theme.spacingM
-    // The popout gap DMS uses (DPopoutHost._popupGapValue): from the settings of
-    // the bar on this screen edge, else of the primary bar (popup gaps: auto =
-    // the bar spacing, at least 4; or the manual value). The bar and a dock that
-    // is not auto-hidden reserve their space, so the compositor already keeps the
+    // The popout gap DMS uses (see gap.js). The bar and a dock that is not
+    // auto-hidden reserve their space, so the compositor already keeps the
     // window clear of them and only this gap is added.
-    readonly property int dmsGap: {
-        const pos = atBottom ? SettingsData.Position.Bottom : SettingsData.Position.Top;
-        const scr = panel.screen;
-        const bars = SettingsData.getBarKindConfigs();
-        const bar = bars.find(b => b.enabled && (b.visible ?? true) && b.position === pos
-                                   && scr && SettingsData.barConfigCoversScreen(b, scr))
-                    ?? SettingsData.getPrimaryBarConfig();
-        if (!bar) return 4;
-        return Math.round((bar.popupGapsAuto ?? true) ? Math.max(4, bar.spacing ?? 4) : (bar.popupGapsManual ?? 4));
-    }
+    readonly property int dmsGap: Gap.barGap(SettingsData, atBottom, panel.screen)
     readonly property int edgeGap: gapAuto ? dmsGap : gapCustom
     // The terminal is created only once the window is visible and laid out:
     // created at zero width it later drew only the first column.

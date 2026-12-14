@@ -4,6 +4,7 @@ import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
 import qs.DCommon.Widgets
+import "gap.js" as Gap
 
 // Texts are English terms translated through translations/<locale>.json
 // (DMS picks the system locale).
@@ -60,6 +61,7 @@ PluginSettings {
     }
 
     SelectionSetting {
+        id: positionSetting
         settingKey: "position"
         label: I18n.trFor("aiTerm", "Position")
         description: I18n.trFor("aiTerm", "Screen edge the window slides in from. Resize it by dragging the edge away from the screen edge.")
@@ -82,8 +84,8 @@ PluginSettings {
         visible: !gapAutoToggle.value
         settingKey: "gap"
         label: I18n.trFor("aiTerm", "Distance from the bar and dock")
-        // Starts from the DMS value until moved.
-        defaultValue: Math.round(Theme.popupDistance)
+        // Until moved, the gap the window uses with the setting above on.
+        defaultValue: Gap.barGap(SettingsData, positionSetting.value === "bottom", null)
         minimum: 0
         maximum: 64
         unit: "px"
