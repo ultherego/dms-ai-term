@@ -162,9 +162,12 @@ PluginComponent {
     // Title set by the program (Claude Code: task name, a spinner while it works).
     property string termTitle: ""
     readonly property bool termFocused: termLoader.item?.activeFocus ?? false
-    readonly property int titleHeight: 30
+    readonly property int titleHeight: Theme.iconSizeSmall + Theme.spacingM
     // Room on the side away from the screen edge, for the shadow.
-    readonly property int shadowRoom: 32
+    readonly property int shadowRoom: Theme.spacingXL + Theme.spacingS
+    // Grab areas for resizing: along the edges and at the corners.
+    readonly property int resizeEdge: Theme.spacingS
+    readonly property int resizeCorner: Theme.spacingM
     // The popout gap DMS uses (DPopoutHost._popupGapValue): from the settings of
     // the bar on this screen edge, else of the primary bar (popup gaps: auto =
     // the bar spacing, at least 4; or the manual value). The bar and a dock that
@@ -336,10 +339,10 @@ PluginComponent {
                 // Title bar: icon and the title set by Claude Code.
                 Row {
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    anchors.leftMargin: 14
-                    anchors.rightMargin: 14
+                    anchors.leftMargin: Theme.spacingM
+                    anchors.rightMargin: Theme.spacingM
                     height: root.titleHeight
-                    spacing: 8
+                    spacing: Theme.spacingS
 
                     DIcon {
                         anchors.verticalCenter: parent.verticalCenter
@@ -360,8 +363,8 @@ PluginComponent {
                 // Separator under the title bar.
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    anchors.leftMargin: 2
-                    anchors.rightMargin: 2
+                    anchors.leftMargin: Theme.spacingXXS
+                    anchors.rightMargin: Theme.spacingXXS
                     anchors.topMargin: root.titleHeight
                     height: 1
                     color: Theme.outlineVariant
@@ -370,8 +373,8 @@ PluginComponent {
                 Loader {
                     id: termLoader
                     anchors.fill: parent
-                    anchors.margins: 10
-                    anchors.topMargin: root.titleHeight + 6
+                    anchors.margins: Theme.spacingM
+                    anchors.topMargin: root.titleHeight + Theme.spacingXS
                     active: root.running && root.termReady
                     sourceComponent: termComponent
                 }
@@ -380,30 +383,30 @@ PluginComponent {
             // Resizing: the sides change the width symmetrically (the center stays
             // at the screen center), the edge away from the screen edge the height,
             // its corners both.
-            MouseArea { cursorShape: Qt.SizeHorCursor; width: 8
+            MouseArea { cursorShape: Qt.SizeHorCursor; width: root.resizeEdge
                 anchors { left: parent.left; top: parent.top; bottom: parent.bottom
-                          topMargin: root.atBottom ? 14 : 0; bottomMargin: root.atBottom ? 0 : 14 }
+                          topMargin: root.atBottom ? root.resizeCorner : 0; bottomMargin: root.atBottom ? 0 : root.resizeCorner }
                 onPressed: (m) => root.resizeStart(this, m)
                 onPositionChanged: (m) => root.resizeMove(this, m, -1, 0)
                 onReleased: root.saveSize() }
-            MouseArea { cursorShape: Qt.SizeHorCursor; width: 8
+            MouseArea { cursorShape: Qt.SizeHorCursor; width: root.resizeEdge
                 anchors { right: parent.right; top: parent.top; bottom: parent.bottom
-                          topMargin: root.atBottom ? 14 : 0; bottomMargin: root.atBottom ? 0 : 14 }
+                          topMargin: root.atBottom ? root.resizeCorner : 0; bottomMargin: root.atBottom ? 0 : root.resizeCorner }
                 onPressed: (m) => root.resizeStart(this, m)
                 onPositionChanged: (m) => root.resizeMove(this, m, 1, 0)
                 onReleased: root.saveSize() }
-            MouseArea { cursorShape: Qt.SizeVerCursor; height: 8
-                x: 14; width: parent.width - 28
+            MouseArea { cursorShape: Qt.SizeVerCursor; height: root.resizeEdge
+                x: root.resizeCorner; width: parent.width - 2 * root.resizeCorner
                 y: root.atBottom ? 0 : parent.height - height
                 onPressed: (m) => root.resizeStart(this, m)
                 onPositionChanged: (m) => root.resizeMove(this, m, 0, root.atBottom ? -1 : 1)
                 onReleased: root.saveSize() }
-            MouseArea { cursorShape: root.atBottom ? Qt.SizeFDiagCursor : Qt.SizeBDiagCursor; width: 14; height: 14
+            MouseArea { cursorShape: root.atBottom ? Qt.SizeFDiagCursor : Qt.SizeBDiagCursor; width: root.resizeCorner; height: root.resizeCorner
                 x: 0; y: root.atBottom ? 0 : parent.height - height
                 onPressed: (m) => root.resizeStart(this, m)
                 onPositionChanged: (m) => root.resizeMove(this, m, -1, root.atBottom ? -1 : 1)
                 onReleased: root.saveSize() }
-            MouseArea { cursorShape: root.atBottom ? Qt.SizeBDiagCursor : Qt.SizeFDiagCursor; width: 14; height: 14
+            MouseArea { cursorShape: root.atBottom ? Qt.SizeBDiagCursor : Qt.SizeFDiagCursor; width: root.resizeCorner; height: root.resizeCorner
                 x: parent.width - width; y: root.atBottom ? 0 : parent.height - height
                 onPressed: (m) => root.resizeStart(this, m)
                 onPositionChanged: (m) => root.resizeMove(this, m, 1, root.atBottom ? -1 : 1)
