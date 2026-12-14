@@ -1,0 +1,77 @@
+{
+  "A drop-down terminal drawn by DMS, running Claude Code by default. Toggle: dms ipc call plugins toggle aiTerm (bind it to a key in your compositor). Drag the sides and the bottom edge to resize it (the top edge when the window is at the bottom).": {
+    "A drop-down terminal drawn by DMS, running Claude Code by default. Toggle: dms ipc call plugins toggle aiTerm (bind it to a key in your compositor). Drag the sides and the bottom edge to resize it (the top edge when the window is at the bottom).": "Wysuwany terminal rysowany przez DMS, domyślnie z Claude Code. Pokaż/schowaj: dms ipc call plugins toggle aiTerm (przypisz do klawisza w kompozytorze). Rozmiar zmienisz, przeciągając boki i dolną krawędź okna (górną, gdy okno jest na dole)."
+  },
+  "Continue the last conversation (claude -c)": {
+    "Continue the last conversation (claude -c)": "Wznawiaj ostatnią rozmowę (claude -c)"
+  },
+  "Only when the command is claude. Off: every start is a new conversation. Do not turn it on while the same conversation is open in another terminal.": {
+    "Only when the command is claude. Off: every start is a new conversation. Do not turn it on while the same conversation is open in another terminal.": "Tylko gdy poleceniem jest claude. Wyłączone: każde uruchomienie to nowa rozmowa. Nie włączaj, gdy ta sama rozmowa jest otwarta w innym terminalu."
+  },
+  "Background opacity": {
+    "Background opacity": "Krycie tła"
+  },
+  "Font": {
+    "Font": "Czcionka"
+  },
+  "Font size": {
+    "Font size": "Rozmiar czcionki"
+  },
+  "Restore defaults": {
+    "Restore defaults": "Przywróć domyślne"
+  },
+  "Window size 1920×770, background opacity 98%, the system monospace font, 12 pt, top of the screen, distance from DMS, no border (width 2 px), shadow on. The command and continuing the conversation are not changed.": {
+    "Window size 1920×770, background opacity 98%, the system monospace font, 12 pt, top of the screen, distance from DMS, no border (width 2 px), shadow on. The command and continuing the conversation are not changed.": "Rozmiar okna 1920×770, krycie tła 98%, systemowa czcionka o stałej szerokości, 12 pt, góra ekranu, odstęp z DMS, bez ramki (szerokość 2 px), cień włączony. Polecenie i wznawianie rozmowy bez zmian."
+  },
+  "Position": {
+    "Position": "Pozycja"
+  },
+  "Screen edge the window slides in from. Resize it by dragging the edge away from the screen edge.": {
+    "Screen edge the window slides in from. Resize it by dragging the edge away from the screen edge.": "Krawędź ekranu, z której wysuwa się okno. Wysokość zmienisz, przeciągając krawędź dalszą od krawędzi ekranu."
+  },
+  "Top": {
+    "Top": "Góra"
+  },
+  "Bottom": {
+    "Bottom": "Dół"
+  },
+  "Distance from the bar and dock from DMS": {
+    "Distance from the bar and dock from DMS": "Odległość od paska i docka z DMS"
+  },
+  "On: the same gap DMS gives plugin popouts (bar settings → popup gaps of the bar on that edge). Off: the distance set below.": {
+    "On: the same gap DMS gives plugin popouts (bar settings → popup gaps of the bar on that edge). Off: the distance set below.": "Włączone: ten sam odstęp, który DMS daje panelom wtyczek (ustawienia paska → odstępy paneli paska na tej krawędzi). Wyłączone: odstęp ustawiony niżej."
+  },
+  "Distance from the bar and dock": {
+    "Distance from the bar and dock": "Odległość od paska i docka"
+  },
+  "Border": {
+    "Border": "Obramowanie"
+  },
+  "In the DMS theme colors of window borders: the accent color while the window has the keyboard, the outline color otherwise.": {
+    "In the DMS theme colors of window borders: the accent color while the window has the keyboard, the outline color otherwise.": "W kolorach ramek okien z motywu DMS: kolor akcentu, gdy okno ma klawiaturę, w przeciwnym razie kolor obrysu."
+  },
+  "Border width": {
+    "Border width": "Szerokość obramowania"
+  },
+  "Shadow": {
+    "Shadow": "Cień"
+  },
+  "The DMS shadow (Theme: elevation). Not drawn when shadows are off in DMS.": {
+    "The DMS shadow (Theme: elevation). Not drawn when shadows are off in DMS.": "Cień DMS (motyw: elewacja). Nie jest rysowany, gdy cienie są wyłączone w DMS."
+  },
+  "Command": {
+    "Command": "Polecenie"
+  },
+  "Program started in the window, with arguments separated by spaces (no shell, no quotes). Empty: claude. ~/.local/bin is searched before PATH. Takes effect at the next start.": {
+    "Program started in the window, with arguments separated by spaces (no shell, no quotes). Empty: claude. ~/.local/bin is searched before PATH. Takes effect at the next start.": "Program uruchamiany w oknie, z argumentami oddzielonymi spacjami (bez powłoki i cudzysłowów). Puste: claude. ~/.local/bin jest przeszukiwany przed PATH. Działa od następnego uruchomienia."
+  },
+  "Empty: the system monospace font (fontconfig monospace).": {
+    "Empty: the system monospace font (fontconfig monospace).": "Puste: systemowa czcionka o stałej szerokości (monospace z fontconfig)."
+  },
+  "Terminal colors: from the DMS theme.": {
+    "Terminal colors: from the DMS theme.": "Kolory terminala: z motywu DMS."
+  },
+  "Terminal colors: a built-in scheme. For the DMS theme colors run setup.sh from the plugin folder once and restart DMS (see README).": {
+    "Terminal colors: a built-in scheme. For the DMS theme colors run setup.sh from the plugin folder once and restart DMS (see README).": "Kolory terminala: wbudowany schemat. Aby mieć kolory z motywu DMS, uruchom raz setup.sh z katalogu wtyczki i zrestartuj DMS (zob. README)."
+  }
+}
