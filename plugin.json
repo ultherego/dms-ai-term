@@ -1,7 +1,7 @@
 {
     "id": "aiTerm",
     "name": "AI Term",
-    "description": "Drop-down terminal drawn by DMS, running Claude Code by default or any other program, in DMS theme colors after a one-time setup.sh",
+    "description": "Drop-down terminal drawn by DMS, running Claude Code by default or any other program, in DMS theme colors after a one-time setup.sh (adds a dms.service user drop-in that sets QML_IMPORT_PATH)",
     "version": "1.0.0",
     "license": "MIT",
     "author": "Ulther Ego",

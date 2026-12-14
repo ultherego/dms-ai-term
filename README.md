@@ -42,9 +42,9 @@ Enable it in DMS → Settings → Plugins, then bind a key to toggle it on the f
 Optional, for terminal colors from the DMS theme: run `setup.sh` once (see Colors).
 
 Tested on niri. The plugin uses only compositor-independent parts of DMS (a layer-shell
-window, `CompositorService` for the focused monitor), so it should also work on Hyprland,
-Sway, Scroll, Miracle WM and MangoWC, where DMS reports the focused monitor; reports are
-welcome. On other compositors it opens on the first monitor.
+window, `CompositorService` for the focused monitor), so it should work on any compositor
+DMS runs on; reports are welcome. Where DMS cannot tell the focused monitor, it opens on
+the first monitor.
 
 ## Keys in the window
 
